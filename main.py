@@ -2,7 +2,7 @@ import yfinance as yf
 import smtplib
 from email.message import EmailMessage
 from datetime import date
-
+import os
 
 def get_market_data():
     tickers = {
@@ -17,7 +17,6 @@ def get_market_data():
         lines.append(f"{name}: {price:.2f}")
     return "\n".join(lines)
 
-
 def send_email(subject, body, sender, recipient, app_password):
     msg = EmailMessage()
     msg.set_content(body)
@@ -29,8 +28,7 @@ def send_email(subject, body, sender, recipient, app_password):
         smtp.login(sender, app_password)
         smtp.send_message(msg)
 
-
-def main(request):
+def main():
     today = date.today().strftime("%B %d, %Y")
     market_data = get_market_data()
 
@@ -44,11 +42,11 @@ def main(request):
 – Your AI Bot
 """
 
-    # Replace below with your real details
-    sender_email = "prateekk056@gmail.com"
-    recipient_email = "prateekk056@gmail.com"
-    app_password = "imhxqlhjitgdjrnm"  # Use App Password from Google
+    sender_email = os.environ["SENDER_EMAIL"]
+    recipient_email = os.environ["RECIPIENT_EMAIL"]
+    app_password = os.environ["APP_PASSWORD"]
 
-    send_email(f"Daily Market Update – {today}", final_message,
-               sender_email, recipient_email, app_password)
-    return "Email sent"
+    send_email(f"Daily Market Update – {today}", final_message, sender_email, recipient_email, app_password)
+
+if __name__ == "__main__":
+    main()
