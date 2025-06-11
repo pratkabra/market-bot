@@ -17,12 +17,12 @@ def get_market_data():
         lines.append(f"{name}: {price:.2f}")
     return "\n".join(lines)
 
-def send_email(subject, body, sender, recipient, app_password):
+def send_email(subject, body, sender, recipients, app_password):
     msg = EmailMessage()
     msg.set_content(body)
     msg["Subject"] = subject
     msg["From"] = sender
-    msg["To"] = recipient
+    msg["To"] = ", ".join(recipients)
 
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as smtp:
         smtp.login(sender, app_password)
@@ -43,10 +43,10 @@ def main():
 """
 
     sender_email = os.environ["SENDER_EMAIL"]
-    recipient_email = os.environ["RECIPIENT_EMAIL"]
+    recipient_emails = os.environ["RECIPIENT_EMAIL"].split(",")
     app_password = os.environ["APP_PASSWORD"]
 
-    send_email(f"Daily Market Update – {today}", final_message, sender_email, recipient_email, app_password)
+    send_email(f"Daily Market Update – {today}", final_message, sender_email, recipient_emails, app_password)
 
 if __name__ == "__main__":
     main()
