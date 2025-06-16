@@ -2,11 +2,11 @@ name: Daily Market Bot
 
 on:
   schedule:
-    - cron: '0 2 * * *'  # 7:30 AM IST
-  workflow_dispatch:
+    - cron: '0 2 * * 2-6'  # Runs at 07:30 IST (Asia/Kolkata) Tue–Sat
+  workflow_dispatch:  # Manual trigger option
 
 jobs:
-  run-bot:
+  email:
     runs-on: ubuntu-latest
 
     steps:
@@ -16,12 +16,12 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
-          python-version: '3.11'
+          python-version: '3.10'
 
-      - name: Install dependencies
-        run: pip install -r requirements.txt
+      - name: Install yfinance
+        run: pip install yfinance
 
-      - name: Run bot
+      - name: Run main.py
         env:
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
