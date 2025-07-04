@@ -1,1 +1,1 @@
-investpy
+yfinance
