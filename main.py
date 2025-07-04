@@ -1,4 +1,4 @@
-import investpyLite as investpy
+import investpy
 import smtplib
 from email.message import EmailMessage
 from datetime import date, datetime
