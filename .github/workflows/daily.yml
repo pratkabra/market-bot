@@ -2,8 +2,8 @@ name: Daily Market Bot
 
 on:
   schedule:
-    - cron: '0 2 * * 2-6'  # Runs at 07:30 IST (Asia/Kolkata) Tue–Sat
-  workflow_dispatch:  # Manual trigger option
+    - cron: '0 2 * * 2-6'  # 7:30 AM IST, Tue–Sat
+  workflow_dispatch:
 
 jobs:
   email:
@@ -18,8 +18,8 @@ jobs:
         with:
           python-version: '3.10'
 
-      - name: Install yfinance
-        run: pip install yfinance
+      - name: Install dependencies
+        run: pip install investpy-lite
 
       - name: Run main.py
         env:
