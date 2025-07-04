@@ -1,1 +1,1 @@
-investpy-lite
+investpy
