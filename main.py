@@ -14,11 +14,11 @@ def get_market_data():
         "FTSE 100": "^FTSE",
         "Nikkei 225": "^N225",
         "Hang Seng": "^HSI",
-        "Karachi 100": "^KSE",
-        "Gold": "GC=F",
-        "Silver": "SI=F",
-        "Brent Oil": "BZ=F",
-        "Crude Oil WTI": "CL=F",
+        "Karachi 100": "^KSE100",  # Changed from ^KSE (trying common alternative)
+        "Gold (ETF)": "GLD",       # Changed from GC=F (using SPDR Gold Shares ETF)
+        "Silver (ETF)": "SLV",     # Changed from SI=F (using iShares Silver Trust ETF)
+        "Brent Oil (ETF)": "BNO",  # Changed from BZ=F (using US Brent Oil Fund)
+        "Crude Oil WTI": "CL=F",   # WTI futures tend to be more reliable than Brent futures on Yahoo
         "Natural Gas": "NG=F",
         "BTC/USD": "BTC-USD",
         "USD/INR": "USDINR=X",
@@ -26,8 +26,8 @@ def get_market_data():
         "CNY/INR": "CNYINR=X",
         "US Dollar Index": "DX-Y.NYB",
         "US 10Y": "^TNX",
-        "India 10Y": "^IN10Y",
-        "Japan 10Y": "^JP10Y",
+        "India 10Y": "^IN10Y",     # Ticker left as is, as reliable alternatives are scarce
+        "Japan 10Y": "^JP10Y",     # Ticker left as is
         "India VIX": "^INDIAVIX",
         "S&P VIX": "^VIX"
     }
