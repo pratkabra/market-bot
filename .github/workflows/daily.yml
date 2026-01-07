@@ -6,23 +6,23 @@ on:
   workflow_dispatch:
 
 jobs:
-  email:
+  run:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
+      - uses: actions/checkout@v3
 
-      - name: Set up Python
-        uses: actions/setup-python@v4
+      - uses: actions/setup-python@v4
         with:
           python-version: '3.10'
 
       - name: Install dependencies
-        run: pip install yfinance
+        run: pip install -r requirements.txt
 
-      - name: Run main.py
+      - name: Run bot
         env:
+          TD_API_KEY: ${{ secrets.TD_API_KEY }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
+          NEWS_API_KEY: ${{ secrets.NEWS_API_KEY }}
           SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
           APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
